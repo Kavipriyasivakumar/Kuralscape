@@ -46,8 +46,25 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
+      backgroundColor: isDark ? const Color(0xFF1A1A1A) : const Color(0xFFF8F9FA),
       appBar: AppBar(
-        title: const Text('Create Reel'),
+        backgroundColor: isDark ? const Color(0xFF1A1A1A) : const Color(0xFFF8F9FA),
+        elevation: 0,
+        leading: IconButton(
+          icon: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF2A2A2A) : Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.arrow_back, size: 20),
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: const Text(
+          'Create Reel',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         actions: [
           TextButton(
             onPressed: selectedKural != null ? _createReel : null,
@@ -55,7 +72,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
               'Create',
               style: TextStyle(
                 color: selectedKural != null
-                    ? const Color(0xFFD4AF37)
+                    ? const Color(0xFF2F4F4F)
                     : Colors.grey,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
@@ -74,16 +91,12 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
               width: double.infinity,
               height: 400,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withOpacity(0.8),
-                    Colors.black,
-                  ],
-                ),
+                color: isDark ? const Color(0xFF2A2A2A) : Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFD4AF37), width: 2),
+                border: Border.all(
+                  color: isDark ? const Color(0xFF3A3A3A) : const Color(0xFFF0F0F0),
+                  width: 2,
+                ),
               ),
               child: Stack(
                 children: [
@@ -97,12 +110,8 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                             Container(
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFD4AF37).withOpacity(0.2),
+                                color: isDark ? const Color(0xFF3A3A3A) : const Color(0xFFF0F0F0),
                                 borderRadius: BorderRadius.circular(16),
-                                border: Border.all(
-                                  color: const Color(0xFFD4AF37),
-                                  width: 2,
-                                ),
                               ),
                               child: Column(
                                 children: [
@@ -138,7 +147,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFD4AF37),
+                                color: const Color(0xFF2F4F4F),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
@@ -223,7 +232,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                   horizontal: 16,
                   vertical: 12,
                 ),
-                prefixIcon: const Icon(Icons.auto_stories, color: Color(0xFFD4AF37)),
+                prefixIcon: const Icon(Icons.auto_stories, color: Color(0xFF2F4F4F)),
               ),
               hint: const Text('Choose a Kural'),
               items: KuralData.getSampleKurals().map((kural) {
@@ -262,12 +271,12 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                     ),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? const Color(0xFFD4AF37)
+                          ? const Color(0xFF2F4F4F)
                           : (isDark ? const Color(0xFF2A2A2A) : Colors.grey[200]),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: isSelected
-                            ? const Color(0xFFD4AF37)
+                            ? const Color(0xFF2F4F4F)
                             : Colors.transparent,
                         width: 2,
                       ),
@@ -302,7 +311,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                   horizontal: 16,
                   vertical: 12,
                 ),
-                prefixIcon: const Icon(Icons.music_note, color: Color(0xFFD4AF37)),
+                prefixIcon: const Icon(Icons.music_note, color: Color(0xFF2F4F4F)),
               ),
               items: musicStyles.map((style) {
                 return DropdownMenuItem(
@@ -333,7 +342,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                   horizontal: 16,
                   vertical: 12,
                 ),
-                prefixIcon: const Icon(Icons.animation, color: Color(0xFFD4AF37)),
+                prefixIcon: const Icon(Icons.animation, color: Color(0xFF2F4F4F)),
               ),
               items: animations.map((animation) {
                 return DropdownMenuItem(
@@ -361,7 +370,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                     title: const Text('Tamil Voice-Over'),
                     subtitle: const Text('Add Tamil narration'),
                     value: includeVoiceOver,
-                    activeColor: const Color(0xFFD4AF37),
+                    activeColor: const Color(0xFF2F4F4F),
                     onChanged: (value) {
                       setState(() {
                         includeVoiceOver = value;
@@ -373,7 +382,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                     title: const Text('Subtitles'),
                     subtitle: const Text('Show transliteration'),
                     value: includeSubtitles,
-                    activeColor: const Color(0xFFD4AF37),
+                    activeColor: const Color(0xFF2F4F4F),
                     onChanged: (value) {
                       setState(() {
                         includeSubtitles = value;
@@ -388,17 +397,14 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFD4AF37).withOpacity(0.1),
+                color: isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF0F0F0),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: const Color(0xFFD4AF37).withOpacity(0.3),
-                ),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.info_outline,
-                    color: Color(0xFFD4AF37),
+                    color: isDark ? Colors.white70 : Colors.black54,
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -431,7 +437,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFD4AF37)),
+              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF2F4F4F)),
             ),
             const SizedBox(height: 16),
             const Text('Creating your reel...'),
@@ -455,7 +461,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
         builder: (context) => AlertDialog(
           title: const Row(
             children: [
-              Icon(Icons.check_circle, color: Color(0xFFD4AF37), size: 32),
+              Icon(Icons.check_circle, color: Color(0xFF2F4F4F), size: 32),
               SizedBox(width: 12),
               Text('Reel Created!'),
             ],
@@ -469,7 +475,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD4AF37).withOpacity(0.1),
+                  color: const Color(0xFF2F4F4F).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Column(
@@ -493,7 +499,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
               },
               child: const Text(
                 'View in Reels',
-                style: TextStyle(color: Color(0xFFD4AF37)),
+                style: TextStyle(color: Color(0xFF2F4F4F)),
               ),
             ),
             ElevatedButton(
@@ -510,7 +516,7 @@ class _ReelCreatorScreenState extends State<ReelCreatorScreen> {
                 });
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFD4AF37),
+                backgroundColor: const Color(0xFF2F4F4F),
                 foregroundColor: Colors.white,
               ),
               child: const Text('Create Another'),

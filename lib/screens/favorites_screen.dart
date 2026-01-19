@@ -170,7 +170,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.bedtime, color: Color(0xFFD4AF37)),
+                      Icon(Icons.bedtime, color: isDark ? Colors.white70 : Colors.black54),
                       const SizedBox(height: 4),
                       Text(
                         'Bedtime',
@@ -184,7 +184,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.wb_sunny, color: Color(0xFFD4AF37)),
+                      Icon(Icons.wb_sunny, color: isDark ? Colors.white70 : Colors.black54),
                       const SizedBox(height: 4),
                       Text(
                         'Morning',
@@ -198,7 +198,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.school, color: Color(0xFFD4AF37)),
+                      Icon(Icons.school, color: isDark ? Colors.white70 : Colors.black54),
                       const SizedBox(height: 4),
                       Text(
                         'Study',

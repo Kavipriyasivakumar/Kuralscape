@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'dart:async';
+import '../providers/auth_provider.dart';
+import '../providers/kural_provider.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -91,10 +94,50 @@ class _SplashScreenState extends State<SplashScreen>
     });
     _glowController.repeat(reverse: true);
 
-    // Navigate after delay
-    Timer(const Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, '/login');
-    });
+    // Initialize app with backend
+    _initializeApp();
+  }
+
+  Future<void> _initializeApp() async {
+    try {
+      // Initialize providers
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      final kuralProvider = Provider.of<KuralProvider>(context, listen: false);
+
+      // Initialize authentication
+      await authProvider.initializeAuth();
+      
+      // Initialize Kural provider
+      await kuralProvider.initialize();
+
+      // Wait for minimum splash duration
+      await Future.delayed(const Duration(milliseconds: 3000));
+
+      if (mounted) {
+        // Navigate based on authentication state
+        if (authProvider.isAuthenticated) {
+          Navigator.pushReplacementNamed(context, '/main');
+        } else {
+          Navigator.pushReplacementNamed(context, '/login');
+        }
+      }
+    } catch (e) {
+      // Handle initialization errors
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Initialization failed: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        
+        // Navigate to login on error after delay
+        await Future.delayed(const Duration(seconds: 2));
+        if (mounted) {
+          Navigator.pushReplacementNamed(context, '/login');
+        }
+      }
+    }
   }
 
   @override
@@ -237,18 +280,48 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               const SizedBox(height: 60),
-              // Loading indicator
+              // Loading indicator with status
               FadeTransition(
                 opacity: _textFade,
-                child: SizedBox(
-                  width: 40,
-                  height: 40,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 3,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      const Color(0xFFD4AF37).withOpacity(0.5),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 3,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          const Color(0xFFD4AF37).withOpacity(0.5),
+                        ),
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 20),
+                    // Dynamic status text
+                    Consumer2<AuthProvider, KuralProvider>(
+                      builder: (context, authProvider, kuralProvider, child) {
+                        String status = 'Initializing...';
+                        
+                        if (authProvider.isLoading) {
+                          status = 'Setting up authentication...';
+                        } else if (kuralProvider.isLoading) {
+                          status = 'Loading content...';
+                        } else if (authProvider.isAuthenticated) {
+                          status = 'Welcome back!';
+                        } else {
+                          status = 'Ready to explore wisdom...';
+                        }
+
+                        return Text(
+                          status,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.white54,
+                            letterSpacing: 1,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
             ],
